@@ -92,10 +92,26 @@ services:
         source: "container/ministack/data/tmp/tls"
         target: "/ministack/tls"
         read_only: true
+      - type: "bind"
+        source: "container/aws-cli/data/scripts"
+        target: "/aws-cli/scripts"
+        read_only: true
     ulimits:
       <<: *ministack-playground-common-ulimits
     logging:
       <<: *ministack-playground-common-logging
+
+  psql:
+    image: "postgres:18-alpine"
+    command:
+      - "psql"
+    profiles:
+      - "psql"
+    env_file:
+      - path: ".env.aws-client"
+        required: true
+    networks:
+      - "ministack"
     ulimits:
       <<: *ministack-playground-common-ulimits
     logging:
